@@ -208,7 +208,7 @@ export default function OwnerDashboardPage() {
                     setEntryPage(1);
                   }}
                   placeholder="Search customer, mobile, event, status..."
-                  className="h-12 w-full rounded-xl border border-stone-200 bg-white pl-12 pr-4 text-sm outline-none focus:border-rose-400 focus:ring-4 focus:ring-rose-100"
+                  className="h-12 w-full rounded-xl border border-stone-200 bg-white pl-12 pr-4 text-sm text-stone-900 outline-none placeholder:text-stone-400 focus:border-rose-400 focus:ring-4 focus:ring-rose-100"
                 />
               </label>
               {entrySearch && (
@@ -315,25 +315,25 @@ export default function OwnerDashboardPage() {
               </div>
 
               <form onSubmit={submitOwnerEntry} className="mt-6 grid gap-4 sm:grid-cols-2">
-                <label className="block"><span className="mb-2 block text-sm font-bold">Customer name <span className="text-red-600">*</span></span><input required value={entryForm.name} onChange={(event) => setEntryForm({ ...entryForm, name: event.target.value })} className="h-12 w-full rounded-xl border border-stone-200 px-4 outline-none" /></label>
+                <label className="block text-stone-900"><span className="mb-2 block text-sm font-bold">Customer name <span className="text-red-600">*</span></span><input required value={entryForm.name} onChange={(event) => setEntryForm({ ...entryForm, name: event.target.value })} className="h-12 w-full rounded-xl border border-stone-200 bg-white px-4 text-stone-900 outline-none" /></label>
                 <label className="block">
                   <span className="mb-2 block text-sm font-bold">Mobile number <span className="text-red-600">*</span></span>
-                  <input required inputMode="numeric" maxLength={10} value={entryForm.mobile} onChange={(event) => setEntryForm({ ...entryForm, mobile: event.target.value.replace(/\D/g, "").slice(0, 10) })} className="h-12 w-full rounded-xl border border-stone-200 px-4 outline-none" />
+                  <input required inputMode="numeric" maxLength={10} value={entryForm.mobile} onChange={(event) => setEntryForm({ ...entryForm, mobile: event.target.value.replace(/\D/g, "").slice(0, 10) })} className="h-12 w-full rounded-xl border border-stone-200 bg-white px-4 text-stone-900 outline-none" />
                   {entryForm.mobile.length > 0 && entryForm.mobile.length !== 10 && <span className="mt-2 block text-sm font-semibold text-red-600">Incorrect mobile number.</span>}
                 </label>
-                <label className="block"><span className="mb-2 block text-sm font-bold">Email</span><input type="email" value={entryForm.email} onChange={(event) => setEntryForm({ ...entryForm, email: event.target.value })} className="h-12 w-full rounded-xl border border-stone-200 px-4 outline-none" /></label>
-                <label className="block"><span className="mb-2 block text-sm font-bold">Event date <span className="text-red-600">*</span></span><input required type="date" value={entryForm.eventDate} onChange={(event) => setEntryForm({ ...entryForm, eventDate: event.target.value })} className="h-12 w-full rounded-xl border border-stone-200 px-4 outline-none" /></label>
-                <label className="block"><span className="mb-2 block text-sm font-bold">Status <span className="text-red-600">*</span></span><select required value={entryForm.status} onChange={(event) => setEntryForm({ ...entryForm, status: event.target.value as OwnerEntryStatus })} className="h-12 w-full rounded-xl border border-stone-200 px-4 outline-none"><option value="enquiry">Enquiry</option><option value="prebooked">Pre-booking</option><option value="confirmed">Confirmed booking</option><option value="cancelled">Cancelled</option></select></label>
-                <label className="block"><span className="mb-2 block text-sm font-bold">Event type</span><input value={entryForm.eventType} onChange={(event) => setEntryForm({ ...entryForm, eventType: event.target.value })} className="h-12 w-full rounded-xl border border-stone-200 px-4 outline-none" /></label>
-                <label className="block"><span className="mb-2 block text-sm font-bold">Guest count</span><input type="number" min={0} value={entryForm.guestCount || ""} onChange={(event) => setEntryForm({ ...entryForm, guestCount: Number(event.target.value) })} className="h-12 w-full rounded-xl border border-stone-200 px-4 outline-none" /></label>
-                <label className="block"><span className="mb-2 block text-sm font-bold">Follow-up date</span><input type="date" value={entryForm.followUpDate ?? ""} onChange={(event) => setEntryForm({ ...entryForm, followUpDate: event.target.value })} className="h-12 w-full rounded-xl border border-stone-200 px-4 outline-none" /></label>
-                <label className="block"><span className="mb-2 block text-sm font-bold">Total amount <span className="text-red-600">*</span></span>                <input required type="number" min={0} value={entryForm.totalAmount || ""} onChange={(event) => {
+                <label className="block text-stone-900"><span className="mb-2 block text-sm font-bold">Email</span><input type="email" value={entryForm.email} onChange={(event) => setEntryForm({ ...entryForm, email: event.target.value })} className="h-12 w-full rounded-xl border border-stone-200 bg-white px-4 text-stone-900 outline-none" /></label>
+                <label className="block text-stone-900"><span className="mb-2 block text-sm font-bold">Event date <span className="text-red-600">*</span></span><input required type="date" value={entryForm.eventDate} onChange={(event) => setEntryForm({ ...entryForm, eventDate: event.target.value })} className="h-12 w-full rounded-xl border border-stone-200 bg-white px-4 text-stone-900 outline-none" /></label>
+                <label className="block text-stone-900"><span className="mb-2 block text-sm font-bold">Status <span className="text-red-600">*</span></span><select required value={entryForm.status} onChange={(event) => setEntryForm({ ...entryForm, status: event.target.value as OwnerEntryStatus })} className="h-12 w-full rounded-xl border border-stone-200 bg-white px-4 text-stone-900 outline-none"><option value="enquiry">Enquiry</option><option value="prebooked">Pre-booking</option><option value="confirmed">Confirmed booking</option><option value="cancelled">Cancelled</option></select></label>
+                <label className="block text-stone-900"><span className="mb-2 block text-sm font-bold">Event type</span><input value={entryForm.eventType} onChange={(event) => setEntryForm({ ...entryForm, eventType: event.target.value })} className="h-12 w-full rounded-xl border border-stone-200 bg-white px-4 text-stone-900 outline-none" /></label>
+                <label className="block text-stone-900"><span className="mb-2 block text-sm font-bold">Guest count</span><input type="number" min={0} value={entryForm.guestCount || ""} onChange={(event) => setEntryForm({ ...entryForm, guestCount: Number(event.target.value) })} className="h-12 w-full rounded-xl border border-stone-200 bg-white px-4 text-stone-900 outline-none" /></label>
+                <label className="block text-stone-900"><span className="mb-2 block text-sm font-bold">Follow-up date</span><input type="date" value={entryForm.followUpDate ?? ""} onChange={(event) => setEntryForm({ ...entryForm, followUpDate: event.target.value })} className="h-12 w-full rounded-xl border border-stone-200 bg-white px-4 text-stone-900 outline-none" /></label>
+                <label className="block text-stone-900"><span className="mb-2 block text-sm font-bold">Total amount <span className="text-red-600">*</span></span>                <input required type="number" min={0} value={entryForm.totalAmount || ""} onChange={(event) => {
                   const totalAmount = Number(event.target.value);
                   setEntryForm({ ...entryForm, totalAmount, advanceAmount: fullyPaid ? totalAmount : entryForm.advanceAmount });
-                }} className="h-12 w-full rounded-xl border border-stone-200 px-4 outline-none" /></label>
-                <label className="block">
+                }} className="h-12 w-full rounded-xl border border-stone-200 bg-white px-4 text-stone-900 outline-none" /></label>
+                <label className="block text-stone-900">
                   <span className="mb-2 block text-sm font-bold">Advance amount <span className="text-red-600">*</span></span>
-                  <input required type="number" min={0} value={entryForm.advanceAmount || ""} disabled={fullyPaid} onChange={(event) => setEntryForm({ ...entryForm, advanceAmount: Number(event.target.value) })} className="h-12 w-full rounded-xl border border-stone-200 px-4 outline-none disabled:bg-stone-100 disabled:text-stone-500" />
+                  <input required type="number" min={0} value={entryForm.advanceAmount || ""} disabled={fullyPaid} onChange={(event) => setEntryForm({ ...entryForm, advanceAmount: Number(event.target.value) })} className="h-12 w-full rounded-xl border border-stone-200 bg-white px-4 text-stone-900 outline-none disabled:bg-stone-100 disabled:text-stone-500" />
                   {entryForm.totalAmount > 0 && <span className="mt-2 block rounded-lg bg-amber-50 px-3 py-2 text-sm font-bold text-amber-800">Remaining: ₹{Math.max(0, entryForm.totalAmount - entryForm.advanceAmount).toLocaleString("en-IN")}</span>}
                 </label>
                 <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-stone-200 px-4 py-3 sm:col-span-2">
@@ -347,7 +347,7 @@ export default function OwnerDashboardPage() {
                     <span className="block text-xs text-stone-500">Set the advance amount to the total amount.</span>
                   </span>
                 </label>
-                <label className="block sm:col-span-2"><span className="mb-2 block text-sm font-bold">Notes</span><textarea rows={3} value={entryForm.notes} onChange={(event) => setEntryForm({ ...entryForm, notes: event.target.value })} className="w-full rounded-xl border border-stone-200 px-4 py-3 outline-none" /></label>
+                <label className="block text-stone-900 sm:col-span-2"><span className="mb-2 block text-sm font-bold">Notes</span><textarea rows={3} value={entryForm.notes} onChange={(event) => setEntryForm({ ...entryForm, notes: event.target.value })} className="w-full rounded-xl border border-stone-200 bg-white px-4 py-3 text-stone-900 outline-none" /></label>
 
                 {entryError && <p className="sm:col-span-2 rounded-xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">{entryError}</p>}
 

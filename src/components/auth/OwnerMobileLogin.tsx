@@ -42,7 +42,7 @@ export function OwnerMobileLogin({ onAuthenticated }: OwnerMobileLoginProps) {
             inputMode="numeric"
             autoComplete="tel"
             placeholder="9876543210"
-            className="min-w-0 flex-1 px-4 text-lg font-semibold tracking-wide outline-none"
+            className="min-w-0 flex-1 bg-white px-4 text-lg font-semibold tracking-wide text-stone-900 outline-none placeholder:text-stone-400"
           />
         </div>
       </label>
