@@ -52,6 +52,22 @@ export function BookingAnalytics({ entries }: BookingAnalyticsProps) {
 
   const maxCount = Math.max(1, ...chartData.map((item) => item.count));
   const totalCount = chartData.reduce((total, item) => total + item.count, 0);
+  const selectedMonthIncome = entries
+    .filter((entry) => entry.status !== "cancelled")
+    .filter((entry) => {
+      const eventDate = new Date(`${entry.eventDate.slice(0, 10)}T00:00:00`);
+      return eventDate.getFullYear() === selectedYear && eventDate.getMonth() === selectedMonth;
+    })
+    .reduce((total, entry) => total + entry.advanceAmount, 0);
+  const selectedYearIncome = entries
+    .filter((entry) => entry.status !== "cancelled")
+    .filter((entry) => {
+      const eventDate = new Date(`${entry.eventDate.slice(0, 10)}T00:00:00`);
+      return eventDate.getFullYear() === selectedYear;
+    })
+    .reduce((total, entry) => total + entry.advanceAmount, 0);
+
+  const formatCurrency = (amount: number) => `₹${amount.toLocaleString("en-IN", { maximumFractionDigits: 0 })}`;
 
   return (
     <section className="min-w-0 rounded-2xl border border-stone-200 bg-white p-5">
@@ -89,7 +105,11 @@ export function BookingAnalytics({ entries }: BookingAnalyticsProps) {
       <div className="mt-6 max-w-full overflow-x-auto">
         <div className={`flex min-w-max items-end gap-2 border-b border-stone-200 pb-3 ${mode === "year" ? "w-[720px]" : "w-[930px]"}`}>
           {chartData.map((item) => (
-            <div key={item.label} className="flex h-52 flex-1 flex-col items-center justify-end gap-2" title={`${item.label}: ${item.count} booking${item.count === 1 ? "" : "s"}`}>
+            <div
+              key={item.label}
+              className="flex h-52 flex-1 flex-col items-center justify-end gap-2"
+              title={`${item.label}: ${item.count} booking${item.count === 1 ? "" : "s"}`}
+            >
               <span className="text-xs font-bold text-stone-600">{item.count}</span>
               <div
                 className="w-full max-w-10 rounded-t-lg bg-gradient-to-t from-rose-700 to-rose-400 transition-all"
@@ -98,6 +118,20 @@ export function BookingAnalytics({ entries }: BookingAnalyticsProps) {
               <span className="text-[11px] font-semibold text-stone-500">{item.label}</span>
             </div>
           ))}
+        </div>
+      </div>
+
+      <div className="mt-6 border-t border-stone-200 pt-5">
+        <p className="text-sm font-bold text-rose-600">Income</p>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+          <div className="rounded-xl border border-stone-200 bg-stone-50 px-4 py-4">
+            <p className="text-sm font-semibold text-stone-500">Monthly income · {monthNames[selectedMonth]} {selectedYear}</p>
+            <p className="mt-2 text-2xl font-bold text-stone-900">{formatCurrency(selectedMonthIncome)}</p>
+          </div>
+          <div className="rounded-xl border border-stone-200 bg-stone-50 px-4 py-4">
+            <p className="text-sm font-semibold text-stone-500">Yearly income · {selectedYear}</p>
+            <p className="mt-2 text-2xl font-bold text-stone-900">{formatCurrency(selectedYearIncome)}</p>
+          </div>
         </div>
       </div>
     </section>
